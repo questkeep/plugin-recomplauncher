@@ -38,10 +38,8 @@ npm run changeset -- status                                 # current version, p
 3. The workflow:
    1. `prepare` computes current/next version and the notes. No changesets: stop.
    2. `build` (Ubuntu) writes the version into `plugin.json`.
-<!-- @kind:store -->
       It also writes it into `Cargo.toml` (`[package]`) and `Cargo.lock` and builds
       `provider.wasm`.
-<!-- @end -->
       Then it
       packs `<id>-X.Y.Z.zip` (see `scripts/pack.mjs`: `plugin.json`, the files it names,
       `README.md` and `LICENSE` at the top level), and computes the sha256 and size. The notes
@@ -128,8 +126,6 @@ registry's CI (`node scripts/validate.mjs`); it downloads the zip and checks the
 
 ## Without GitHub
 
-<!-- @kind:store -->
 `npm run build` (or `./build.sh` on Linux and macOS, `./build.ps1` on Windows) builds `provider.wasm`,
 then
-<!-- @end -->
 `node scripts/pack.mjs` produces the same zip locally in `dist/`.

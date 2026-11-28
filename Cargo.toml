@@ -1,10 +1,10 @@
 [package]
-name = "my-plugin"
-description = "A Questkeep store plugin"
+name = "recomplauncher"
+description = "Lists the PC recomps installed with RecompLauncher as games, with their art, details, achievements and play time, and starts them through RecompLauncher."
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
-repository = "https://github.com/OWNER/my-plugin"
+repository = "https://github.com/questkeep/plugin-recomplauncher"
 publish = false
 
 [lib]

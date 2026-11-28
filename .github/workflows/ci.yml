@@ -15,11 +15,6 @@ permissions:
 env:
   CARGO_TERM_COLOR: always
 
-# @kind:template
-# Lines between "# @kind:<kind>" and "# @end" belong to one kind of plugin (store, extension,
-# theme). `npm run init` keeps the blocks of the kinds you chose and deletes the others; the
-# marker lines themselves always go. A block of the kind "template" is deleted by init.
-# @end
 jobs:
   check:
     name: Checks and package
@@ -30,7 +25,6 @@ jobs:
 
       - uses: jdx/mise-action@v5
 
-      # @kind:store
       - uses: Swatinem/rust-cache@v2
         with:
           save-if: ${{ github.ref == 'refs/heads/main' }}
@@ -44,20 +38,12 @@ jobs:
       - name: cargo test
         run: cargo test
 
-      # @end
-      # @kind:extension
-      - name: Syntax check of the extension
-        run: node --check main.js
-
-      # @end
       - name: Release scripts and packaging tests
         run: node --test scripts/release/*.test.mjs scripts/*.test.mjs
 
-      # @kind:store
       - name: Build provider.wasm
         run: sh ./build.sh
 
-      # @end
       # Also checks plugin.json against the host's rules and that every file it names exists.
       - name: Pack
         run: node scripts/pack.mjs

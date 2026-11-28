@@ -1,13 +1,13 @@
 {
-  "name": "my-plugin",
+  "name": "recomplauncher",
   "version": "0.0.0",
   "private": true,
-  "description": "Questkeep plugin template: tooling for packing and releasing a plugin (no dependencies, Node 26).",
+  "description": "Release tooling of the RecompLauncher Questkeep plugin (no dependencies, Node 26).",
   "type": "module",
-  "engines": { "node": ">=26" },
-  "questkeepTemplate": "pending",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
-    "init": "node scripts/init.mjs",
     "changeset": "node scripts/release/changeset.mjs",
     "build": "node scripts/build.mjs",
     "pack": "node scripts/pack.mjs",

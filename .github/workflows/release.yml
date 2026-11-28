@@ -4,11 +4,6 @@ name: Release
 # packs the plugin, commits the version bump to main, tags it and publishes a GitHub release. The
 # notes and the job summary end with the entry for the plugin registry's versions.json. See
 # docs/RELEASING.md.
-# @kind:template
-#
-# Lines between "# @kind:<kind>" and "# @end" belong to one kind of plugin (store, extension,
-# theme); `npm run init` keeps the blocks of the kinds you chose.
-# @end
 on:
   workflow_dispatch:
     inputs:
@@ -99,20 +94,16 @@ jobs:
 
       - uses: jdx/mise-action@v5
 
-      # @kind:store
       - uses: Swatinem/rust-cache@v2
         with:
           shared-key: release
 
-      # @end
       - name: Write version ${{ env.VERSION }} into the project files
         run: node scripts/release/changeset.mjs version --write "$VERSION"
 
-      # @kind:store
       - name: Build provider.wasm
         run: sh ./build.sh
 
-      # @end
       - name: Pack
         id: pack
         run: node scripts/pack.mjs
@@ -235,9 +226,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .changeset plugin.json
-          # @kind:store
           git add Cargo.toml Cargo.lock
-          # @end
           git commit -m "chore(release): v${VERSION}"
 
       # Both pushes are retried; the commit goes first so a failed tag push leaves a state the

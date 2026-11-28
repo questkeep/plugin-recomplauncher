@@ -37,9 +37,9 @@ use games::{CatalogEntry, mount_path, parent_dir, parse_catalog};
 
 /// The provider's id. It must be the plugin's id (`plugin.json`) or start with it and a dash.
 /// `npm run init` sets it.
-const ID: &str = "my-plugin";
+const ID: &str = "recomplauncher";
 /// The store's name in Questkeep. `npm run init` sets it.
-const NAME: &str = "My Plugin";
+const NAME: &str = "RecompLauncher";
 /// `plugin.json` mounts the user's games folder here (`permissions.folders[0].as`).
 const GAMES_MOUNT: &str = "/games";
 /// The store's icon in Questkeep: one colour (`currentColor`), so it follows the theme.

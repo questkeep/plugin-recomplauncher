@@ -1,12 +1,16 @@
 {
-  "id": "my-plugin",
-  "name": "My Plugin",
+  "id": "recomplauncher",
+  "name": "RecompLauncher",
   "version": "0.1.0",
-  "description": "A Questkeep plugin made from the plugin template.",
-  "author": "Your Name",
+  "description": "Lists the PC recomps installed with RecompLauncher as games, with their art, details, achievements and play time, and starts them through RecompLauncher.",
+  "author": "Questkeep",
   "icon": "icon.svg",
   "apiVersion": 1,
-  "providers": [{ "wasm": "provider.wasm" }],
+  "providers": [
+    {
+      "wasm": "provider.wasm"
+    }
+  ],
   "permissions": {
     "folders": [
       {
@@ -18,38 +22,5 @@
       }
     ],
     "http": []
-  },
-  "extension": {
-    "main": "main.js",
-    "styles": ["style.css"],
-    "settings": [
-      {
-        "key": "greet",
-        "label": "Say hello when the plugin starts",
-        "hint": "Shows a short message each time the plugin is loaded.",
-        "type": "toggle",
-        "default": true
-      }
-    ]
-  },
-  "themes": [
-    {
-      "id": "my-plugin",
-      "name": "My Plugin",
-      "description": "A starting point for a theme: its own palette for light and dark, and one option.",
-      "css": "themes/my-plugin.css",
-      "params": [
-        {
-          "key": "accent",
-          "label": "Accent color",
-          "type": "color",
-          "default": { "light": "#2b6cb0", "dark": "#63b3ed" }
-        }
-      ],
-      "preview": {
-        "light": ["#f7f9fc", "#ffffff", "#1a202c", "#2b6cb0"],
-        "dark": ["#10151c", "#18202a", "#e6edf5", "#63b3ed"]
-      }
-    }
-  ]
+  }
 }
