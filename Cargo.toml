@@ -14,11 +14,13 @@ name = "provider"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-# The plugin SDK is part of the Questkeep repository and pinned to a release tag. To move to a
-# newer SDK, change the tag to the Questkeep release you target, run `cargo update -p
-# questkeep-plugin-sdk` and raise `registry/min-app` to that Questkeep version when you use
-# something new in it.
-questkeep-plugin-sdk = { git = "https://github.com/questkeep/questkeep", tag = "v0.6.0" }
+# The plugin SDK is part of the Questkeep repository. It is pinned to the Questkeep commit whose
+# plugin API this plugin is written against (after 0.7.0: add-game sections, launcher keys,
+# command-line tracking); move it to the next release tag once that exists. To move to a newer SDK,
+# change the pin, run `cargo update -p questkeep-plugin-sdk` and raise `registry/min-app` to that
+# Questkeep version when you use something new in it.
+questkeep-plugin-sdk = { git = "https://github.com/questkeep/questkeep", rev = "368e24dcb7bfbf275f44fae81877aeea09dfa6d2" }
+chrono = { version = "0.4", default-features = false, features = ["std"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 

@@ -1,0 +1,117 @@
+{
+  "catalogVersion": 1,
+  "platform": "pc",
+  "apps": [
+    {
+      "id": "starfall-recomp",
+      "name": "Starfall Recompiled",
+      "game": "Starfall 64",
+      "repo": "starfall-dev/StarfallRecomp",
+      "blurb": "Starfall 64 as a native PC game.",
+      "description": "",
+      "tags": [
+        "High FPS"
+      ],
+      "features": [
+        "Widescreen"
+      ],
+      "systems": [
+        "windows",
+        "linux"
+      ],
+      "origin": "n64",
+      "about": {
+        "name": "Starfall 64",
+        "summary": "A space shooter from 1997.",
+        "released": "1997-04-27",
+        "developer": "Nova Works, Second Studio",
+        "publisher": "Nova Works",
+        "series": "Starfall",
+        "genres": [
+          "Shooter",
+          "Adventure"
+        ],
+        "modes": [
+          "Single player"
+        ],
+        "platforms": [
+          "Nintendo 64"
+        ],
+        "rating": 87,
+        "url": "https://www.igdb.com/games/starfall-64"
+      },
+      "cover": "https://recompstore.com/media/starfall-cover.jpg",
+      "project_cover": "https://recompstore.com/media/starfall-project-cover.jpg",
+      "hero": "https://recompstore.com/media/starfall-hero.jpg",
+      "icon": "https://recompstore.com/media/starfall-icon.png",
+      "logo": "https://recompstore.com/media/starfall-logo.png"
+    },
+    {
+      "id": "boot-only",
+      "name": "Boot Only",
+      "game": "Boot Game",
+      "repo": "boot-dev/BootOnly"
+    },
+    {
+      "id": "athelas",
+      "name": "Athelas",
+      "repo": "athelas-dev/athelas",
+      "origin": "xbox",
+      "cover": "https://recompstore.com/media/athelas-cover.jpg",
+      "games": [
+        {
+          "id": "fotr",
+          "name": "The Fellowship",
+          "about": {
+            "released": "2002-09-26"
+          },
+          "cover": "https://recompstore.com/media/fotr-cover.jpg"
+        },
+        {
+          "id": "ttt",
+          "name": "The Two Towers"
+        }
+      ]
+    },
+    {
+      "id": "wrong-details",
+      "name": "Triforce",
+      "game": "Legend of Zelda Ocarina of time",
+      "about": {
+        "name": "Downloaded: Fragments of a Forgotten Soul",
+        "summary": "Another game.",
+        "released": "2017-08-09"
+      }
+    },
+    "not-an-object"
+  ],
+  "apps_min": [
+    {
+      "min": "0.90.0-beta.44",
+      "apps": [
+        {
+          "id": "moonlit-port",
+          "name": "Moonlit Port",
+          "game": "Moonlit"
+        },
+        {
+          "id": "boot-only",
+          "name": "Newer copy of Boot Only"
+        }
+      ]
+    }
+  ],
+  "replaced": {
+    "old-starfall": "starfall-recomp"
+  },
+  "origins": [
+    {
+      "id": "n64",
+      "name": "Nintendo 64"
+    },
+    {
+      "id": "xbox",
+      "name": "Xbox"
+    }
+  ]
+}

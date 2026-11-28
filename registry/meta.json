@@ -1,12 +1,12 @@
 {
   "id": "recomplauncher",
   "name": "RecompLauncher",
-  "summary": "Lists the PC recomps installed with RecompLauncher as games, with their art, details, achievements and play time, and...",
-  "description": "Lists the PC recomps installed with RecompLauncher as games, with their art, details, achievements and play time, and starts them through RecompLauncher.",
+  "summary": "Your RecompLauncher recomps as games, with their art, details, news and play time, started through RecompLauncher.",
+  "description": "Lists the PC recomps and ports installed with RecompLauncher as games, one per game (also for recomps that carry several), with the catalog's art and details, the project's releases as news, achievements, favorites and play time. Games start through RecompLauncher, so its settings, Easy Setup and cloud saves still apply; install, uninstall and Show in RecompLauncher open the game's page there. Needs no web access.",
   "author": "Questkeep",
   "repository": "https://github.com/questkeep/plugin-recomplauncher",
   "license": "MIT",
-  "tags": [],
+  "tags": ["recomp", "launcher", "emulation"],
   "kinds": [
     "store"
   ]

@@ -1,0 +1,10 @@
+{
+  "unlocks": [
+    { "game": "starfall-recomp", "id": 1, "source": "memory", "at": 1795000500, "session": "a", "casual": false },
+    { "game": "starfall-recomp", "id": 1, "source": "memory", "at": 1795000100, "session": "b", "casual": false },
+    { "game": "starfall-recomp", "id": 2, "source": "memory", "at": 1795000900, "session": "b", "casual": false },
+    { "game": "boot-only", "id": 7, "source": "native", "at": 1795000000, "session": "c", "casual": true },
+    { "game": "other", "id": 1, "source": "memory", "at": 5, "session": "d", "casual": false }
+  ],
+  "sessions": {}
+}

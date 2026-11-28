@@ -20,27 +20,47 @@ Never invoke `python` in scripts: on stock Windows it is a Microsoft Store stub 
 
 ## Layout
 
-- `plugin.json`: the manifest. `scripts/manifest.mjs` checks it with the plugin host's rules (the
-  rule list and the Questkeep source files they come from are at its top); `pack` and `npm test` run
-  that check. `icon.svg`: the plugin's icon (Settings > Plugins and the registry listing).
-- `src/lib.rs`: the `Provider` (id, name, scans, metadata). `src/games.rs`: parsing and path rules,
-  no SDK types, unit-tested natively. `games.json`: the sample catalogue, compiled in.
-  `store-icon.svg`: the one-colour (`currentColor`) icon compiled in as `icon_svg()`.
-  `Cargo.toml`: the SDK is a git dependency pinned to a Questkeep release tag (how to bump it, and
-  how to build against a local Questkeep checkout, is explained there).
-- `registry/meta.json` and `registry/min-app`: the registry listing and the lowest Questkeep
-  version that runs the plugin. `scripts/`: `pack.mjs`, `manifest.mjs`, `zip.mjs`, `release/`
-  (changesets, registry entry). `docs/RELEASING.md` describes the release.
+- `src/lib.rs`: the `Provider` (finding RecompLauncher through the SDK: `known_folder`, the "Apps"
+  list; caching `library.json` and the catalog until they change; every store method).
+- `src/detect.rs`: where RecompLauncher's program and data folder are on Windows, Linux and macOS
+  (portable install, AppImage, Flatpak); pure logic over the paths the SDK gives, tested natively
+  against temp folders.
+- `src/library.rs` (`library.json`), `src/catalog.rs` (`cache/pc-catalog.json`,
+  `cache/play-scores.json`), `src/extras.rs` (achievements, releases as news): parsing, no SDK
+  calls besides model types.
+- `src/recomp.rs`: games, play actions, details, images and categories from the parsed files.
+- `tests/fixtures/data`: a made-up RecompLauncher data folder. Never copy a real `library.json`
+  into it (it holds the user's paths); never read `shared-keys/` of a real data folder.
+- `plugin.json`: manifest and permissions (`filesystem: "read"`, `registry: "read"`, no web hosts,
+  `launcher.processNames` for "Close after playing"). `scripts/manifest.mjs` checks it with the
+  plugin host's rules. `icon.svg` (RecompLauncher's app icon) and `store-icon.svg` (its mark in
+  `currentColor`, compiled in as `icon_svg()`), GPL-3.0, see `THIRD_PARTY_NOTICES.md`.
+- `Cargo.toml`: the SDK is a git dependency pinned to a Questkeep commit (move it to the `v0.8.0`
+  tag once released). `registry/meta.json` and `registry/min-app` (0.8.0): the registry listing
+  and the lowest Questkeep version that runs the plugin. `scripts/`: `pack.mjs`, `manifest.mjs`,
+  `zip.mjs`, `release/`. `docs/RELEASING.md` describes the release.
 
 ## Conventions
 
+- **Ids never change.** The store id is `recomplauncher`; a game's id is RecompLauncher's catalog
+  id, or `<recomp>--<game>` for a game of a recomp that carries several. Questkeep stores games by
+  them, and `--play` and `recomplauncher://game/<id>` take them as they are.
+- **Do not invent facts about RecompLauncher.** Its source is at
+  <https://github.com/elripalda/RecompLauncher> (GPL-3.0): read it, cite it in the README's "How
+  it works", and re-implement, never copy. Choose the conservative behavior when the source doesn't say, and say
+  so there.
+- Paths reported to Questkeep are below `/host` (through `host_path`), never with a `..` part (it
+  is not translated). Paths read from RecompLauncher's files go through `host_path`.
+- Every file is read leniently: a field of an unexpected type counts as missing, a broken record
+  is skipped with `log::warn`; one odd entry never fails the sync.
+- **No web access.** Everything comes from RecompLauncher's own files; image URLs are downloaded by
+  Questkeep, which needs no permission. Keep `permissions.http` empty.
+- No `unwrap()`/`expect()` outside tests.
+- **Toolchain pins:** `mise.toml` pins exact versions; `.github/workflows/update-toolchain.yml` (calls
+  `questkeep/workflows`) lists every pinned tool in its `tools` input with a version label. **When you
+  add or remove a tool in `mise.toml`, update that list in the same change.**
 - Conventional Commits. Every user-visible change adds a changeset; docs/CI-only changes do not.
-- The plugin `id` never changes (it is the plugin's identity). Raise `registry/min-app` when you use
-  something only newer Questkeep versions have: `permissions.folders`, `filesystem`, `registry`,
-  `launcher` and `login` need 0.7.0 (older apps ignore them).
-- Declare the minimum permissions. A store that reads everything (`filesystem`, `registry`) is
-  reviewed hardest on its web hosts (`permissions.http`, `login.domains`): no wildcards, only the
-  store's own hosts. Tokens go to the SDK's `secrets` module, never to `/data`. See
-  [PLUGINS.md](https://github.com/questkeep/questkeep/blob/main/docs/PLUGINS.md) and the wiki's [Plugin Manifest Reference](https://github.com/questkeep/questkeep/wiki/Plugin-Manifest-Reference).
-- Never commit `dist/`.
-- Never commit `provider.wasm` or `target/`: they are build output.
+- Agents testing on the maintainer's PC must not open windows or take focus: never start a game or
+  RecompLauncher. Check the plugin by loading `provider.wasm` in Questkeep's plugin host
+  (`questkeep-plugins`' `PluginManager::install` on this folder) instead.
+- Never commit `provider.wasm`, `dist/` or `target/`: they are build output.

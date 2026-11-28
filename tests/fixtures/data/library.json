@@ -1,0 +1,84 @@
+{
+  "format": 4,
+  "project_aliases": {
+    "old-starfall": "starfall-recomp"
+  },
+  "installed": {
+    "starfall-recomp": {
+      "id": "starfall-recomp",
+      "name": "Starfall Recomp",
+      "game": "Starfall 64",
+      "repo": "starfall-dev/StarfallRecomp",
+      "tag": "v1.2.0",
+      "version": "1.2.0",
+      "path": "D:\\Recomp Library\\starfall-recomp",
+      "exe": "bin/starfall.exe",
+      "played_secs": 4200,
+      "last_played": 1795000000,
+      "sessions": [
+        [
+          1794990000,
+          4200
+        ]
+      ],
+      "files": [
+        "bin/starfall.exe",
+        "icon.png"
+      ],
+      "local": false,
+      "cover_file": "starfall-recomp-cover.png",
+      "args": ""
+    },
+    "boot-only": {
+      "id": "boot-only",
+      "name": "Boot Only Recomp",
+      "repo": "boot-dev/BootOnly",
+      "path": "D:\\Recomp Library\\boot-only",
+      "exe": null,
+      "played_secs": 0,
+      "last_played": 0
+    },
+    "dev-build": {
+      "id": "dev-build",
+      "name": "My Dev Build",
+      "path": "E:\\dev\\my-recomp\\build",
+      "exe": "E:\\dev\\my-recomp\\out\\dev.exe",
+      "local": true
+    },
+    "athelas": {
+      "id": "athelas",
+      "name": "Athelas",
+      "repo": "athelas-dev/athelas",
+      "path": "D:\\Recomp Library\\athelas",
+      "exe": null,
+      "played_secs": 600,
+      "last_played": 1795100000,
+      "games": {
+        "fotr": {
+          "played_secs": 600,
+          "last_played": 1795100000,
+          "sessions": []
+        }
+      }
+    },
+    "no-path": {
+      "id": "no-path",
+      "name": "Half Installed"
+    }
+  },
+  "settings": {
+    "library_dir": "D:\\Recomp Library",
+    "ui": {
+      "saved": {
+        "starfall-recomp": 1794000000,
+        "moonlit-port": 1794100000
+      },
+      "favs": [
+        "starfall-recomp"
+      ]
+    }
+  },
+  "roms": [],
+  "seen_apps": [],
+  "mods": {}
+}

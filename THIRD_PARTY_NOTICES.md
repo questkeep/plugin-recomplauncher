@@ -1,13 +1,14 @@
 # Third-party notices
 
-This plugin started from the [Questkeep plugin template](https://github.com/questkeep/plugin-template)
-(MIT). Everything below is MIT-licensed material from the Questkeep project
-(<https://github.com/questkeep/questkeep>), reused with its license:
+## RecompLauncher logo
 
-- The store's code follows `examples/plugins/example-store` and uses `questkeep-plugin-sdk` as a
-  dependency (fetched from the Questkeep repository at build time, not copied). The sample games in
-  `games.json` are made up.
-- The packaging and release tooling (`scripts/`, the workflows, `docs/RELEASING.md`) is derived from
-  the BSManager plugin (<https://github.com/questkeep/plugin-bsmanager>), also MIT.
+`icon.svg` is the RecompLauncher app icon from <https://github.com/elripalda/RecompLauncher>
+(`src-tauri/icons/icon.svg`), which is licensed under the GNU General Public License v3.0.
+`store-icon.svg` is a one-colour version of its mark (`ui/img/mark.svg`). They are used only to
+identify the program this plugin works with. This plugin is not affiliated with or endorsed by
+RecompLauncher or its authors.
 
-The icons are made up for the template.
+## RecompLauncher's file formats
+
+The plugin reads files RecompLauncher writes (`library.json` and its caches). How they are laid
+out was learned by reading RecompLauncher's source code; no code of it is copied into this plugin.

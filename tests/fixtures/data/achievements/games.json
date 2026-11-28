@@ -1,0 +1,4 @@
+[
+  { "id": "boot-only", "name": "Boot Only", "achievements": 12, "points": 100 },
+  { "id": "starfall-recomp", "name": "Starfall Recompiled", "achievements": 3, "points": 40 }
+]
