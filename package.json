@@ -11,7 +11,7 @@
     "changeset": "questkeep-changeset",
     "build": "node scripts/build.mjs",
     "pack": "node scripts/pack.mjs",
-    "test": "node --test scripts/release/*.test.mjs scripts/*.test.mjs"
+    "test": "node --test scripts/*.test.mjs"
   },
   "devDependencies": {
     "@questkeep/changeset": "^1.0.0"

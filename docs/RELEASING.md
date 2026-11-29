@@ -48,11 +48,17 @@ pnpm changeset status                                                 # current 
       `chore(release): vX.Y.Z` (version files and deleted changesets) as `github-actions[bot]`,
       pushes it and the annotated tag `vX.Y.Z`, and runs `gh release create` with the notes and
       the zip. Every `git push` and `gh release create/upload` is retried up to 4 times (waits of
-      5, 15 and 30 seconds, `scripts/release/retry.sh`) and fails loudly after that.
+      5, 15 and 30 seconds) and fails loudly after that.
    4. It then tries to open the registry pull request (see below).
 4. Only one release runs at a time.
 
 The plugin id and name are read from `plugin.json`; the workflows do not name your plugin.
+
+`.github/workflows/release.yml` only calls the reusable workflow
+[`plugin-release.yml` of questkeep/workflows](https://github.com/questkeep/workflows#plugin-release)
+(`@main`), which runs these steps and fetches its scripts (registry entry, registry pull request
+description, retries) from that repository; fixes to the release reach every plugin from there.
+`scripts/pack.mjs` and the changeset command (`@questkeep/changeset`) stay in this repository.
 
 ### If the release fails halfway
 
@@ -121,7 +127,7 @@ If neither is configured, or the step fails, the release still succeeds and says
 
 The pull request's description is the registry's own pull request template
 (`.github/PULL_REQUEST_TEMPLATE.md` of `questkeep/plugins`), filled in by
-`scripts/release/registry-pr-body.mjs`. It keeps the one kind of change (new plugin or new
+`plugin-release/registry-pr-body.mjs` of questkeep/workflows. It keeps the one kind of change (new plugin or new
 version), removes the items about permissions the plugin does not use, and ticks only what the
 workflow checked: the registry's `node scripts/validate.mjs --online` with the new version (which
 also covers the zip and its hash), a public repository with a license that matches `meta.json`, and
