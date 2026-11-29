@@ -35,8 +35,7 @@ Never invoke `python` in scripts: on stock Windows it is a Microsoft Store stub 
   `launcher.processNames` for "Close after playing"). `scripts/manifest.mjs` checks it with the
   plugin host's rules. `icon.svg` (RecompLauncher's app icon) and `store-icon.svg` (its mark in
   `currentColor`, compiled in as `icon_svg()`), GPL-3.0, see `THIRD_PARTY_NOTICES.md`.
-- `Cargo.toml`: the SDK is a git dependency pinned to a Questkeep commit (move it to the `v0.8.0`
-  tag once released). `registry/meta.json` and `registry/min-app` (0.8.0): the registry listing
+- `Cargo.toml`: the SDK is a git dependency pinned to the Questkeep release tag `v0.8.0`. `registry/meta.json` and `registry/min-app` (0.8.0): the registry listing
   and the lowest Questkeep version that runs the plugin. `scripts/`: `pack.mjs`, `manifest.mjs`,
   `zip.mjs`, `release/`. `docs/RELEASING.md` describes the release.
 
