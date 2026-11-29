@@ -7,11 +7,11 @@ Guide for humans and coding agents working on the Questkeep plugin RecompLaunche
 | Task | Command |
 |---|---|
 | Format check / clippy / tests | `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test` |
-| Build `provider.wasm` (needs `rustup target add wasm32-wasip2`) | `npm run build`, `./build.sh` or `./build.ps1` |
-| Script tests (release tooling, zip, manifest rules) | `npm test` |
+| Build `provider.wasm` (needs `rustup target add wasm32-wasip2`) | `pnpm build`, `./build.sh` or `./build.ps1` |
+| Script tests (release tooling, zip, manifest rules) | `pnpm test` |
 | Pack `dist/recomplauncher-<version>.zip` (checks `plugin.json`, prints sha256 and size) | `node scripts/pack.mjs` |
-| Add a changeset (every user-visible PR) | `npm run changeset -- add <major\|minor\|patch> "summary"` |
-| Version, pending changesets, next version | `npm run changeset -- status` |
+| Add a changeset (every user-visible PR) | `pnpm changeset add <major\|minor\|patch> "summary"` |
+| Version, pending changesets, next version | `pnpm changeset status` |
 
 CI (`.github/workflows/ci.yml`) and the release build run on `ubuntu-latest`.
 Locally on Windows run cargo from PowerShell or cmd, not Git Bash (its `link` shadows MSVC's

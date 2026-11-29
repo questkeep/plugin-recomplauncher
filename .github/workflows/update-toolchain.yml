@@ -17,4 +17,4 @@ jobs:
     uses: questkeep/workflows/.github/workflows/update-toolchain.yml@main
     secrets: inherit
     with:
-      tools: '{"node": "lts", "rust": "stable"}'
+      tools: '{"node": "lts", "pnpm": "latest", "rust": "stable"}'

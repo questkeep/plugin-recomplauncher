@@ -1,0 +1,5 @@
+# Supply-chain safety: only install package versions published at least 2 days ago (in minutes).
+minimumReleaseAge: 2880
+# Questkeep's own release tooling may be used as soon as it is published.
+minimumReleaseAgeExclude:
+  - "@questkeep/changeset"

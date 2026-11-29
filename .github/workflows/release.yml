@@ -44,14 +44,16 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
-      # Only Node is needed here.
+      # Node and pnpm for the changeset command (@questkeep/changeset).
       - uses: jdx/mise-action@v5
         with:
-          install_args: node
+          install_args: node pnpm
+
+      - run: pnpm install --frozen-lockfile
 
       - name: Compute version and notes
         id: plan
-        run: node scripts/release/changeset.mjs plan --out-dir "$RUNNER_TEMP/release-meta" --github-output
+        run: pnpm exec questkeep-changeset plan --out-dir "$RUNNER_TEMP/release-meta" --github-output
 
       - name: Nothing to release
         if: steps.plan.outputs.has_release != 'true'
@@ -98,8 +100,10 @@ jobs:
         with:
           shared-key: release
 
+      - run: pnpm install --frozen-lockfile
+
       - name: Write version ${{ env.VERSION }} into the project files
-        run: node scripts/release/changeset.mjs version --write "$VERSION"
+        run: pnpm exec questkeep-changeset version --write "$VERSION"
 
       - name: Build provider.wasm
         run: sh ./build.sh
@@ -165,10 +169,12 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
-      # Only Node is needed here.
+      # Node and pnpm for the changeset command (@questkeep/changeset).
       - uses: jdx/mise-action@v5
         with:
-          install_args: node
+          install_args: node pnpm
+
+      - run: pnpm install --frozen-lockfile
 
       - name: Download release metadata and package
         uses: actions/download-artifact@v8
@@ -221,8 +227,8 @@ jobs:
       - name: Commit version bump and delete changesets
         if: steps.existing.outputs.state == 'fresh'
         run: |
-          node scripts/release/changeset.mjs version --write "$VERSION"
-          node scripts/release/changeset.mjs consume --list "$RUNNER_TEMP/artifacts/release-meta/consumed.txt"
+          pnpm exec questkeep-changeset version --write "$VERSION"
+          pnpm exec questkeep-changeset consume --list "$RUNNER_TEMP/artifacts/release-meta/consumed.txt"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .changeset plugin.json

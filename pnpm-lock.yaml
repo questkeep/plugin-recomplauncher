@@ -1,0 +1,24 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    devDependencies:
+      '@questkeep/changeset':
+        specifier: ^1.0.0
+        version: 1.0.0
+
+packages:
+
+  '@questkeep/changeset@1.0.0':
+    resolution: {integrity: sha512-4Vn4sMkNsGFpXPalX1WEBLoGSQxpiNwp4IKE914aDAP/XQ1/PFYeeAubCvOev1Du7IKA7yLx0+WrTjd87XS4RQ==}
+    engines: {node: '>=22'}
+    hasBin: true
+
+snapshots:
+
+  '@questkeep/changeset@1.0.0': {}

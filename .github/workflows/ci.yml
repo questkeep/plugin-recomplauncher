@@ -38,8 +38,13 @@ jobs:
       - name: cargo test
         run: cargo test
 
+      - run: pnpm install --frozen-lockfile
+
       - name: Release scripts and packaging tests
-        run: node --test scripts/release/*.test.mjs scripts/*.test.mjs
+        run: pnpm test
+
+      - name: Changesets
+        run: pnpm changeset check
 
       - name: Build provider.wasm
         run: sh ./build.sh
@@ -77,5 +82,5 @@ jobs:
           elif printf '%s\n' "$changed" | grep -Eq '^\.changeset/.+\.md$'; then
             echo "Changeset found."
           else
-            echo "::warning title=No changeset::This pull request changes code but adds no changeset. If the change is user-visible, run 'npm run changeset -- add <major|minor|patch> \"summary\"' (see docs/RELEASING.md)."
+            echo "::warning title=No changeset::This pull request changes code but adds no changeset. If the change is user-visible, run 'pnpm changeset add <major|minor|patch> \"summary\" --slug <words>' (see docs/RELEASING.md)."
           fi

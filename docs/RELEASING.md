@@ -14,8 +14,8 @@ Added a title bar button that shows how many games you have.
 ```
 
 ```sh
-npm run changeset -- add <major|minor|patch> "<summary>"   # creates .changeset/<random>.md
-npm run changeset -- status                                 # current version, pending files, next version
+pnpm changeset add <major|minor|patch> "<summary>" [--slug <words>]   # creates .changeset/<yyyyMMddHHmmss>-<slug>.md
+pnpm changeset status                                                 # current version, pending files, next version
 ```
 
 - Add one per user-visible change, written for the people who use the plugin. Docs/CI-only
@@ -26,7 +26,7 @@ npm run changeset -- status                                 # current version, p
   on 0.x gives 1.0.0, `minor` gives 0.(x+1).0.
 - No pending changesets means nothing to release; the workflow ends successfully with a notice.
 - A new repository has no tag, so the first release computes from `0.0.0`: the `minor` changeset
-  `npm run init` added ("First release") gives 0.1.0, the version in `plugin.json`.
+  `pnpm run init` added ("First release") gives 0.1.0, the version in `plugin.json`.
 
 ## Cutting a release
 
@@ -90,7 +90,7 @@ repository, license, no obfuscated code, permissions that are the minimum the pl
 
 1. Edit `registry/meta.json` (name, one-line summary of at most 120 characters, description, tags,
    `kinds`) and replace `icon.svg` with your icon (square, at most 200 KB for the plugin icon).
-   `npm run init` filled in what it knew.
+   `pnpm run init` filled in what it knew.
 2. Set the lowest Questkeep version that can run the plugin in `registry/min-app` (the first line;
    the registry's `minApp`). A store with `permissions.folders`, `filesystem`, `registry`, `launcher` or `login` needs 0.7.0.
 3. Make the repository public before the first listing.
@@ -126,6 +126,6 @@ registry's CI (`node scripts/validate.mjs`); it downloads the zip and checks the
 
 ## Without GitHub
 
-`npm run build` (or `./build.sh` on Linux and macOS, `./build.ps1` on Windows) builds `provider.wasm`,
+`pnpm build` (or `./build.sh` on Linux and macOS, `./build.ps1` on Windows) builds `provider.wasm`,
 then
 `node scripts/pack.mjs` produces the same zip locally in `dist/`.

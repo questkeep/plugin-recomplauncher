@@ -3,7 +3,7 @@
 // slashes: plugin.json, the files plugin.json names (the store's wasm, the extension's main file
 // and style sheets, the themes' CSS, the icon), README.md, LICENSE, and whatever package.json's
 // "pack.include" lists (files or folders, for example images or helper modules the plugin loads).
-// Run the build first for a store (npm run build).
+// Run the build first for a store (pnpm build).
 //
 //   node scripts/pack.mjs
 //
