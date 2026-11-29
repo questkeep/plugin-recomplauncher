@@ -119,6 +119,17 @@ repository, license, no obfuscated code, permissions that are the minimum the pl
 
 If neither is configured, or the step fails, the release still succeeds and says so in the log.
 
+The pull request's description is the registry's own pull request template
+(`.github/PULL_REQUEST_TEMPLATE.md` of `questkeep/plugins`), filled in by
+`scripts/release/registry-pr-body.mjs`. It keeps the one kind of change (new plugin or new
+version), removes the items about permissions the plugin does not use, and ticks only what the
+workflow checked: the registry's `node scripts/validate.mjs --online` with the new version (which
+also covers the zip and its hash), a public repository with a license that matches `meta.json`, and
+a zip built from the tagged source. It lists the permissions from `plugin.json`. Write why the
+plugin needs them (or, for an extension, what it does with its trust) in `registry/permissions.md`:
+its text goes into the pull request and ticks that item. Confirm the unticked items in the pull
+request yourself. If `validate.mjs` failed, its output is in the description.
+
 `registry/meta.json` and the icon are copied into `plugins/<id>/` by the same pull request on
 every release, so edit them here, not in the registry. A listing's pull request is validated by the
 registry's CI (`node scripts/validate.mjs`); it downloads the zip and checks the hash, the size and that
