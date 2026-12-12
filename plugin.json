@@ -1,7 +1,7 @@
 {
   "id": "recomplauncher",
   "name": "RecompLauncher",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lists the PC recomps installed with RecompLauncher as games, with their art, details, achievements and play time, and starts them through RecompLauncher.",
   "author": "Questkeep",
   "icon": "icon.svg",
