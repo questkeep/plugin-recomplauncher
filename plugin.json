@@ -14,12 +14,13 @@
   "permissions": {
     "filesystem": "read",
     "registry": "read",
-    "http": [],
+    "http": ["recompstore.com"],
     "launcher": {
       "processNames": [
         "recomplauncher.exe",
         "recomplauncher"
-      ]
+      ],
+      "uriSchemes": ["recomplauncher"]
     }
   }
 }

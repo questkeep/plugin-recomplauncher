@@ -31,7 +31,7 @@ Never invoke `python` in scripts: on stock Windows it is a Microsoft Store stub 
 - `src/recomp.rs`: games, play actions, details, images and categories from the parsed files.
 - `tests/fixtures/data`: a made-up RecompLauncher data folder. Never copy a real `library.json`
   into it (it holds the user's paths); never read `shared-keys/` of a real data folder.
-- `plugin.json`: manifest and permissions (`filesystem: "read"`, `registry: "read"`, no web hosts,
+- `plugin.json`: manifest and permissions (`filesystem: "read"`, `registry: "read"`, `http: ["recompstore.com"]` (image host only), `launcher.uriSchemes: ["recomplauncher"]`,
   `launcher.processNames` for "Close after playing"). `scripts/manifest.mjs` checks it with the
   plugin host's rules. `icon.svg` (RecompLauncher's app icon) and `store-icon.svg` (its mark in
   `currentColor`, compiled in as `icon_svg()`), GPL-3.0, see `THIRD_PARTY_NOTICES.md`.
@@ -52,8 +52,10 @@ Never invoke `python` in scripts: on stock Windows it is a Microsoft Store stub 
   is not translated). Paths read from RecompLauncher's files go through `host_path`.
 - Every file is read leniently: a field of an unexpected type counts as missing, a broken record
   is skipped with `log::warn`; one odd entry never fails the sync.
-- **No web access.** Everything comes from RecompLauncher's own files; image URLs are downloaded by
-  Questkeep, which needs no permission. Keep `permissions.http` empty.
+- **No web requests by the plugin.** Everything comes from RecompLauncher's own files; image URLs are
+  downloaded by Questkeep, only from hosts in `permissions.http`. Keep that list to the image hosts the
+  catalog uses (`recompstore.com`; checked against a real catalog: cover, hero, icon, logo and `project_*`
+  art are all there). Every URI scheme an action opens goes into `launcher.uriSchemes`.
 - No `unwrap()`/`expect()` outside tests.
 - **Toolchain pins:** `mise.toml` pins exact versions; `.github/workflows/update-toolchain.yml` (calls
   `questkeep/workflows`) lists every pinned tool in its `tools` input with a version label. **When you

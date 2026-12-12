@@ -15,9 +15,11 @@ Questkeep's plugin sandbox.
 
 The plugin asks for read-only access to your files and the Windows registry
 (`permissions.filesystem` and `permissions.registry`), which Questkeep shows when you install it.
-It uses them only to find RecompLauncher and to read its data folder; it has **no web access**
-(`http` is empty) and writes nothing. It may close RecompLauncher after a game
-(`permissions.launcher.processNames`), only when you turn that on.
+It uses them only to find RecompLauncher and to read its data folder; it makes **no web requests**
+itself (`http` lists only `recompstore.com`, where the catalog's art is, which Questkeep loads) and writes
+nothing. It may close RecompLauncher after a game
+(`permissions.launcher.processNames`), only when you turn that on, and starts games through its
+`recomplauncher://` link (`permissions.launcher.uriSchemes`).
 
 ## Install
 
