@@ -24,6 +24,9 @@ jobs:
     uses: questkeep/workflows/.github/workflows/plugin-release.yml@main
     permissions:
       contents: write
+      # The build provenance attestation of the zip (see docs/RELEASING.md).
+      id-token: write
+      attestations: write
     # PLUGIN_RELEASE_APP_PRIVATE_KEY (with the variable PLUGIN_RELEASE_APP_ID) or REGISTRY_TOKEN
     # open the registry pull request; without them the release notes carry the entry to paste.
     secrets: inherit
